@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7c9df">
+<title>Princess's Birthday Gift Quest</title>
+<style>
+:root{--pink:#f7b8d2;--rose:#d85f9b;--deep:#71345e;--gold:#f8d98b;--cream:#fff8fc;--lav:#d9c5f5}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:Georgia,'Times New Roman',serif;color:#71345e}
+body{min-height:100svh;overflow-x:hidden;background:radial-gradient(ellipse at 50% 12%,#fff8fc 0,#ffe7f1 34%,#edc9e8 72%,#c9b5e9 100%);position:relative}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.38;background-image:radial-gradient(#fff 1px,transparent 1.5px),radial-gradient(#fff7cf 1px,transparent 1.5px);background-size:57px 57px,83px 83px;background-position:0 0,25px 39px;animation:drift 24s linear infinite}
+@keyframes drift{to{background-position:57px 57px,-58px 122px}}
+#sparkles{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.spark{position:absolute;color:#fff8c9;text-shadow:0 0 12px #fff,0 0 20px #e89bc5;animation:twinkle var(--t) ease-in-out infinite alternate;opacity:.8}
+@keyframes twinkle{from{transform:scale(.65) rotate(0);opacity:.3}to{transform:scale(1.3) rotate(35deg);opacity:1}}
+main{position:relative;z-index:1;min-height:100svh;display:flex;align-items:center;justify-content:center;padding:26px 15px 40px}
+.screen{width:min(100%,760px);text-align:center;display:none;animation:appear .75s ease both}
+.screen.active{display:block}
+@keyframes appear{from{opacity:0;transform:translateY(15px) scale(.985)}to{opacity:1;transform:none}}
+.kicker{letter-spacing:.22em;text-transform:uppercase;font:700 10px/1.5 Arial,sans-serif;color:#a45b88}
+h1{font-size:clamp(34px,8vw,64px);line-height:1.02;margin:10px 0 15px;color:#9c4e7d;text-shadow:0 2px 0 white,0 7px 22px #d88ab766}
+h2{font-size:clamp(28px,6vw,44px);margin:8px 0 12px;color:#974c7b}
+p{font-size:clamp(16px,3.8vw,19px);line-height:1.65;margin:10px auto;max-width:570px}
+.small{font:12px/1.6 Arial,sans-serif;color:#986b89}
+.ornament{font-size:clamp(52px,13vw,92px);filter:drop-shadow(0 10px 16px #c46f9a55);margin:8px 0}
+.panel{background:#fff9fce8;border:1px solid #fff;box-shadow:0 18px 55px #a65d8a30,inset 0 0 0 1px #f3c8dc;border-radius:28px;padding:clamp(22px,5vw,42px);backdrop-filter:blur(10px)}
+.btn{border:0;border-radius:999px;padding:15px 27px;margin:14px 5px 0;background:linear-gradient(135deg,#d96da4,#a96ac6);color:white;font:700 14px Arial,sans-serif;letter-spacing:.04em;box-shadow:0 8px 22px #b65f9b55,inset 0 1px 0 #ffffff88;cursor:pointer;transition:.2s}
+.btn:active{transform:scale(.97)}
+.btn.secondary{background:linear-gradient(135deg,#f5d68c,#d99b58);color:#693b58}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:23px auto 12px;max-width:620px}
+.choice{min-height:112px;border:1px solid #fff;background:linear-gradient(145deg,#fffafd,#f8e2f0);border-radius:20px;box-shadow:0 7px 18px #9f5b8722,inset 0 0 0 1px #f2c5dc;padding:13px 6px;color:#874b75;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.choice:hover{transform:translateY(-4px);box-shadow:0 12px 23px #9f5b8740}
+.choice .symbol{font-size:34px;display:block;margin-bottom:7px}
+.choice .label{font:700 11px Arial,sans-serif;letter-spacing:.06em}
+.choice:disabled{opacity:.55;cursor:default;transform:none}
+.progress{font:700 12px Arial,sans-serif;letter-spacing:.12em;color:#a15a83}
+.message-icon{font-size:64px;margin:4px}
+.gift{font-size:clamp(100px,25vw,170px);display:inline-block;filter:drop-shadow(0 15px 18px #9e4c8744);animation:bob 2.5s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-12px) rotate(2deg)}}
+.photo-frame{width:min(78vw,340px);aspect-ratio:3/4;margin:22px auto 15px;padding:13px;border-radius:28px;background:linear-gradient(135deg,#fff1b9,#dca1cb 35%,#fff0bd 65%,#bd8bc8);box-shadow:0 0 0 4px #fff8df,0 0 0 8px #d59abf,0 18px 48px #874b7955;position:relative}
+.photo-frame:before{content:"✦  ✧  ✦";position:absolute;top:-23px;left:0;right:0;color:#fff4bd;letter-spacing:18px;font-size:19px;text-shadow:0 0 12px #d89a45}
+.photo-frame img{width:100%;height:100%;object-fit:cover;border-radius:18px;background:linear-gradient(140deg,#f9d6e7,#e4d4f7)}
+.photo-caption{font-size:clamp(20px,5vw,27px);color:#a04f7c}
+footer{position:fixed;bottom:8px;right:10px;z-index:5}
+.lock{border:0;background:#ffffff70;color:#9b6b8d;border-radius:50%;width:34px;height:34px;font-size:15px;opacity:.45}
+#toast{min-height:26px;color:#a24d7a;font:700 13px Arial,sans-serif}
+#admin{display:none;position:fixed;z-index:10;inset:0;background:#59334fb8;align-items:center;justify-content:center;padding:15px}
+#admin .panel{width:min(100%,520px);max-height:90svh;overflow:auto;text-align:left}
+#admin label{display:block;font:700 12px Arial,sans-serif;margin:12px 0 5px}
+#admin input,#admin select{width:100%;padding:12px;border:1px solid #e6bfd4;border-radius:12px;background:#fff;font:14px Arial,sans-serif;color:#633b57}
+.admin-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.admin-grid label{margin:0;padding:9px 4px;border:1px solid #edc7da;border-radius:10px;text-align:center;font-size:11px!important}
+.admin-grid input{width:auto}
+@media(max-width:420px){.grid{gap:8px}.choice{min-height:99px;border-radius:16px}.choice .symbol{font-size:29px}.choice .label{font-size:10px}.panel{border-radius:23px}}
+.letter{text-align:left;max-width:720px;margin:28px auto 5px;padding:clamp(20px,5vw,38px);background:#fffafdf0;border:1px solid #f2c9dc;border-radius:24px;box-shadow:0 12px 35px #a65d8a20}.letter p{font-size:16px;line-height:1.8;margin:0 0 15px}.letter ul{padding-left:25px;line-height:1.9;margin:0 0 17px}.letter strong{color:#a44879}.letter h3{font-size:23px;color:#a44879;margin:0 0 20px;text-align:center}
+</style>
+</head>
+<body>
+<div id="sparkles"></div>
+<main>
+<section class="screen active" id="welcome">
+  <div class="panel">
+    <div class="kicker">A little birthday magic awaits</div>
+    <div class="ornament">✨👑✨</div>
+    <div class="kicker">A special quest, made just for you</div>
+    <h1>Hey Princess 👀</h1>
+    <p>A magical little adventure is waiting for you.</p>
+    <p>Step into the Puzzle World, follow your heart, and discover the birthday surprise waiting just for you.</p>
+    <button class="btn" onclick="startQuest()">Enter My Magical World ✨</button>
+    <div class="small">Made with a little magic and lots of love ♡</div>
+  </div>
+</section>
+
+<section class="screen" id="puzzle">
+  <div class="kicker">The enchanted puzzle world</div>
+  <h2>Choose a mystery, Princess</h2>
+  <p>Nine magical choices are waiting. One special choice is enough to reveal your surprise. 💗</p>
+  <div class="progress" id="progress">3 CHANCES LEFT</div>
+  <div class="grid" id="choices"></div>
+  <div id="toast" aria-live="polite"></div>
+</section>
+
+<section class="screen" id="wrongEnd">
+  <div class="panel">
+    <div class="message-icon">🥺</div>
+    <h2>Oh, Princess...</h2>
+    <p>You couldn't find the gift for your birthday.</p>
+    <p class="small">But wait... every fairytale has a little unexpected magic.</p>
+    <button class="btn" onclick="showRescue()">Okay 💗</button>
+  </div>
+</section>
+
+<section class="screen" id="rescue">
+  <div class="panel">
+    <div class="ornament">🪄</div>
+    <h2>Don't go, Princess!</h2>
+    <p>Wait here...</p>
+    <p>Even if you couldn't find it, this is your birthday.</p>
+    <p><strong>Your birthday gift will come to you.</strong></p>
+    <p>So take it, Princess! ❤️</p>
+  </div>
+</section>
+
+<section class="screen" id="found">
+  <div class="panel">
+    <div class="ornament">🌟</div>
+    <h2>You found the magic!</h2>
+    <p>Your heart led you to your birthday surprise, Princess.</p>
+    <button class="btn" onclick="showGift()">Claim My Gift 🎁</button>
+  </div>
+</section>
+
+<section class="screen" id="gift">
+  <div class="kicker">A present from the heart</div>
+  <h2>Your magical gift has arrived!</h2>
+  <div class="gift">🎁</div>
+  <p>Something special is waiting inside...</p>
+  <button class="btn secondary" onclick="openGift()">Tap to Open Your Gift ✨</button>
+</section>
+
+<section class="screen" id="final">
+  <div class="kicker">A little piece of my heart</div>
+  <h2>Happy Birthday, Princess! 👑</h2>
+  <div class="photo-frame"><img id="finalPhoto" src="image1.jpg" alt="Image 1 – Baby Bear and Abybay"></div>
+  <div class="photo-caption">Abybay 👑 &amp; Baby Bear 🧸</div>
+  <article class="letter"><h3>❤️ To My Princess, Abybay 👑</h3>
+<p>I honestly didn&#x27;t know what birthday gift I should give you. Then I thought… why should I search for a gift when I can give you myself?</p>
+<p><strong>I am your birthday gift. Take me, Princess! ❤️</strong></p>
+<p>I&#x27;ll be there for you, always. Always. Always. Don&#x27;t worry about anything. This is your birthday, your special day. But I don&#x27;t want you to feel special only on your birthday.</p>
+<p>I promise you that every single day:</p>
+<ul><li>I&#x27;ll make you feel special.</li><li>I&#x27;ll make you smile.</li><li>I&#x27;ll protect you.</li><li>I&#x27;ll pamper you.</li><li>I&#x27;ll treat you like my Princess.</li><li>I&#x27;ll never shout at you.</li></ul>
+<p>I know you&#x27;re my Princess. I know how you are, and I understand how you can be. So please, don&#x27;t worry about anything. Your Baby Bear will always be there for you.</p>
+<p><strong>Do you know something? Everything changed because of you.</strong></p>
+<p>Because of you only…</p>
+<p>I laughed so much.</p>
+<p>Because of you only, I experienced so much happiness in this world.</p>
+<p>Because of you only, I feel special every single day.</p>
+<p>Because of you only, I sometimes forget everything around me.</p>
+<p>Because of you only, I started living happily, peacefully, and enjoying every little moment of life.</p>
+<p>Because of you only, I&#x27;m blushing.</p>
+<p>Because of you only, I&#x27;m getting shy.</p>
+<p>Because of you only, I feel very, very, very special in this world.</p>
+<p>Because of you only, I feel like a Prince.</p>
+<p>Because of you only, my childish character came out.</p>
+<p>Because of you only, my favourite childish side came back.</p>
+<p><strong>Because of you only, my inner child is alive again!</strong></p>
+<p>Yeah… because of you, you, you, YOU ONLY! ❤️</p>
+<p>Now tell me, how am I supposed to take care of a Princess like you?</p>
+<p>Of course, I&#x27;ll take care of you!</p>
+<p>I may not have money. I may not be able to buy you everything you wish for right now. But that doesn&#x27;t mean I cannot give you the Princess treatment.</p>
+<p>Even without money, I can make you feel like a Princess.</p>
+<p>I&#x27;ll pamper you, protect you, love you, and take care of you so much that everyone will wonder how someone can treat their Princess with so much love.</p>
+<p>Even your father might get jealous of how much I pamper you! 😂❤️</p>
+<p>But seriously, Princess, don&#x27;t worry about anything. Don&#x27;t cry over everything. Whenever you feel low, remember that you have your Baby Bear.</p>
+<p>Today is your <strong>24th Birthday!</strong> 🎂</p>
+<p>I want you to make one little decision today.</p>
+<p><strong>First, let&#x27;s try to leave those tears behind.</strong></p>
+<p>I know life won&#x27;t always be perfect. But after we get married, I&#x27;ll do everything I can to make sure you never feel alone, unwanted, or unloved. I&#x27;ll take care of you with all the love I have.</p>
+<p>I know you&#x27;re just a baby… my cute little baby! 🥺❤️</p>
+<p>And I promise I&#x27;ll always be there to hold your hand, understand you, support you, and make you smile.</p>
+<p>You don&#x27;t have to be strong all the time. You can be a baby with me. You can be childish with me. You can be yourself with me.</p>
+<p><strong>I LOVE YOU, ABYBAY.</strong></p>
+<p><strong>LOVE YOU SO MUCH, MY PRINCESS! ❤️</strong></p>
+<p>Forever yours,</p>
+<p><strong>Your Baby Bear 🧸❤️</strong></p></article>
+  <div class="small">Forever yours, Your Baby Bear 🧸❤️</div>
+</section>
+</main>
+<script>
+const names = ["Moonlight Key","Rose of Wishes","Starlight Crown","Enchanted Mirror","Golden Heart","Dreamy Castle","Magic Wand","Crystal Swan","Wish Upon a Star"];
+const symbols = ["🗝️","🌹","👑","🪞","💖","🏰","🪄","🦢","⭐"];
+const correct = [1,4]; // The two winning choices are Mystery 2 and Mystery 5.
+let wrong = 0, locked = false;
+const $ = id => document.getElementById(id);
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$(id).classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
+function startQuest(){wrong=0;locked=false;renderChoices();show('puzzle');}
+function renderChoices(){ $('progress').textContent='3 CHANCES LEFT'; $('choices').innerHTML=''; names.forEach((name,i)=>{const b=document.createElement('button');b.className='choice';b.innerHTML=`<span class="symbol">${symbols[i]}</span><span class="label">MYSTERY ${i+1}</span>`;b.onclick=()=>choose(i);$('choices').appendChild(b);});$('toast').textContent=''; }
+function choose(i){if(locked)return;if(correct.includes(i)){locked=true;show('found');return;}wrong++;$('progress').textContent=(3-wrong)+' CHANCES LEFT';$('toast').textContent='Sorry, Princess... this isn’t your birthday gift. Try another magical choice. 💗';$('choices').children[i].disabled=true;if(wrong>=3){locked=true;setTimeout(()=>show('wrongEnd'),850);}}
+function showRescue(){show('rescue');setTimeout(showGift,2200);}
+function showGift(){show('gift');}
+function openGift(){show('final');}
+(function sparkle(){const root=$('sparkles');for(let i=0;i<34;i++){const s=document.createElement('span');s.className='spark';s.textContent=['✦','✧','·','✷'][i%4];s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.fontSize=(8+Math.random()*13)+'px';s.style.setProperty('--t',(2+Math.random()*4)+'s');s.style.animationDelay=(-Math.random()*5)+'s';root.appendChild(s);}})();
+</script>
+</body>
+</html>
